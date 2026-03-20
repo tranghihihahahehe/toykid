@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyKid - Trang Chủ Giới Thiệu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-color: #f1c40f;
+            --secondary-color: #2c3e50;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .intro-box { background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 30px; }
+        .intro-box h2 { color: var(--secondary-color); margin-bottom: 20px; border-left: 5px solid var(--primary-color); padding-left: 15px; }
+        .benefit-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 20px; }
+        .benefit-item { text-align: center; padding: 25px; background: #f0f7ff; border-radius: 15px; transition: 0.3s; }
+        .benefit-item:hover { background: var(--primary-color); color: white; }
+
+        /* CSS CHUNG CHO CÁC POPUP (VIDEO & MAP) */
+        .popup-window {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            width: 600px;
+            background: #000;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: default;
+        }
+
+        .popup-header {
+            background: #222;
+            color: white;
+            padding: 10px 15px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .popup-header .close-btn {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+            color: #ccc;
+        }
+
+        .popup-header .close-btn:hover { color: #fff; }
+
+        .media-container {
+            position: relative;
+            padding-bottom: 75%; /* Tỉ lệ cho Map (600:450) */
+            height: 0;
+        }
+        
+        /* Tỉ lệ 16:9 cho Video */
+        .video-ratio { padding-bottom: 56.25%; }
+
+        .media-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        /* Nút điều hướng */
+        .btn-video, .btn-map {
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-video { background: #e74c3c; }
+        .btn-video:hover { background: #c0392b; transform: scale(1.05); }
+
+        /* Style cho nút Map mới */
+        .btn-map { background: #3498db; margin-left: 10px; }
+        .btn-map:hover { background: #2980b9; transform: scale(1.05); }
+    </style>
+</head>
+<script src="https://uhchat.net/code.php?f=d09043"></script>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">TOY<span>KID</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="container" style="margin-top: 30px;">
+        <div style="background: linear-gradient(135deg, #3498db, #2980b9); color:white; padding: 80px 20px; text-align:center; border-radius: 20px;">
+            <h1 style="font-size: 42px; margin-bottom: 10px;">Chào mừng đến với ToyKid</h1>
+            <p style="font-size: 20px; opacity: 0.9;">Ươm mầm sáng tạo - Kết nối yêu thương qua từng món đồ chơi</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="products.html" class="btn-primary" style="background: var(--primary-color); color: #333; margin-top: 25px; display: inline-block; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold;">KHÁM PHÁ CỬA HÀNG</a>
+                
+                <button class="btn-video" onclick="openVideo()">🎬 XEM VIDEO GIỚI THIỆU</button>
+                <button class="btn-map" onclick="openMap()">📍 XEM BẢN ĐỒ</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="videoPopup" class="popup-window">
+        <div id="videoHeader" class="popup-header">
+            <span>Nhấn giữ để kéo video ✥</span>
+            <span class="close-btn" onclick="closeVideo()">×</span>
+        </div>
+        <div class="media-container video-ratio">
+            <iframe id="ytPlayer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div id="mapPopup" class="popup-window">
+        <div id="mapHeader" class="popup-header">
+            <span>Nhấn giữ để kéo bản đồ ✥</span>
+            <span class="close-btn" onclick="closeMap()">×</span>
+        </div>
+        <div class="media-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d1385.41003437283!2d106.63587027934221!3d10.847134002726628!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sen!2s!4v1773972376662!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <main class="container" style="margin-top: 50px; margin-bottom: 60px;">
+        <div class="intro-box">
+            <h2>Câu chuyện thương hiệu</h2>
+            <p>ToyKid ra đời với mong muốn mang lại tiếng cười và sự phát triển toàn diện cho trẻ em Việt Nam...</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom">
+            © 2026 ToyKid Store.
+        </div>
+    </footer>
+
+    <script>
+        const videoPopup = document.getElementById("videoPopup");
+        const mapPopup = document.getElementById("mapPopup");
+        const player = document.getElementById("ytPlayer");
+        const videoUrl = "https://www.youtube.com/embed/qqKR0OAsLio?autoplay=1";
+
+        // Hàm cho Video
+        function openVideo() {
+            videoPopup.style.display = "block";
+            player.src = videoUrl;
+        }
+        function closeVideo() {
+            videoPopup.style.display = "none";
+            player.src = "";
+        }
+
+        // Hàm cho Map
+        function openMap() {
+            mapPopup.style.display = "block";
+        }
+        function closeMap() {
+            mapPopup.style.display = "none";
+        }
+
+        // KÍCH HOẠT KÉO THẢ CHO CẢ 2
+        dragElement(videoPopup, "videoHeader");
+        dragElement(mapPopup, "mapHeader");
+
+        function dragElement(elmnt, headerId) {
+            var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            if (document.getElementById(headerId)) {
+                document.getElementById(headerId).onmousedown = dragMouseDown;
+            }
+
+            function dragMouseDown(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+            }
+
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+                elmnt.style.transform = "none"; 
+            }
+
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+    </script>
+</body>
+</html>
